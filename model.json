@@ -1,0 +1,139 @@
+{
+  "status": "INTERNAL REHEARSAL ONLY - SIMULATED DEVELOPMENT DATA",
+  "outcome": "12-week objective response by mRECIST",
+  "model": "Locked fusion logistic regression",
+  "intercept": -0.2929325216876933,
+  "coefficients": {
+    "log_AFP": -0.3977133286848907,
+    "BCLC_C": -0.2765469962726031,
+    "ALBI_grade": -0.7441527574895261,
+    "ECOG": -0.15849293339381204,
+    "log_NLR": -0.48452524451267764,
+    "extrahepatic_spread": 0.035730128121292136,
+    "log_TLG": -0.34959333102350143,
+    "log_ALT": -0.01496943526561911,
+    "radiomics_score": 1.1576498706432474
+  },
+  "fusion_preprocessing": {
+    "missing_value_imputation": "development-cohort median",
+    "development_medians": {
+      "log_AFP": 3.958905699041369,
+      "BCLC_C": 1.0,
+      "ALBI_grade": 1.0,
+      "ECOG": 0.0,
+      "log_NLR": 1.1184114984636104,
+      "extrahepatic_spread": 0.0,
+      "log_TLG": 4.168523960396352,
+      "log_ALT": 3.614548817003275,
+      "radiomics_score": -0.0300006087861482
+    },
+    "training_means_after_imputation": {
+      "log_AFP": 4.003670483111235,
+      "BCLC_C": 0.5934065934065934,
+      "ALBI_grade": 1.598901098901099,
+      "ECOG": 0.35714285714285715,
+      "log_NLR": 1.0983823752212614,
+      "extrahepatic_spread": 0.4230769230769231,
+      "log_TLG": 4.169545301172367,
+      "log_ALT": 3.627285529462805,
+      "radiomics_score": -0.03566149977106858
+    },
+    "training_sd": {
+      "log_AFP": 0.8522557398456935,
+      "BCLC_C": 0.4911977283214728,
+      "ALBI_grade": 0.7021152507839491,
+      "ECOG": 0.4791574237499549,
+      "log_NLR": 0.4030173765874183,
+      "extrahepatic_spread": 0.4940474068717357,
+      "log_TLG": 0.6598232454587672,
+      "log_ALT": 0.35072508951389714,
+      "radiomics_score": 0.5580408951855717
+    },
+    "standardization": "(transformed value - training mean) / training SD"
+  },
+  "transformations": {
+    "log_AFP": "ln(AFP_ng_mL + 1)",
+    "log_NLR": "ln(NLR)",
+    "log_TLG": "ln(TLG_g)",
+    "log_ALT": "ln(ALT_U_L)",
+    "BCLC_C": "1 for stage C; 0 for stage B",
+    "extrahepatic_spread": "1 for yes; 0 for no"
+  },
+  "classification_threshold": 0.5077954850247053,
+  "development_defaults": {
+    "AFP_ng_mL": 51.4,
+    "BCLC_stage": "C",
+    "ALBI_grade": 1,
+    "ECOG": 0,
+    "NLR": 3.06,
+    "extrahepatic_spread": 0,
+    "TLG_g": 64.62,
+    "ALT_U_L": 37.135000000000005,
+    "radiomics_score": -0.0300006087861482
+  },
+  "development_ranges": {
+    "AFP_ng_mL": {
+      "min": 2.75,
+      "max": 459.09,
+      "q01": 8.079099999999999,
+      "q99": 404.83170000000007
+    },
+    "NLR": {
+      "min": 0.816,
+      "max": 9.197,
+      "q01": 1.1509399999999999,
+      "q99": 7.727220000000004
+    },
+    "TLG_g": {
+      "min": 11.24,
+      "max": 433.71,
+      "q01": 14.042,
+      "q99": 359.44480000000004
+    },
+    "ALT_U_L": {
+      "min": 12.0,
+      "max": 110.08,
+      "q01": 15.967500000000001,
+      "q99": 91.76
+    },
+    "radiomics_score": {
+      "min": -1.4418621616984144,
+      "max": 1.4723596910558547,
+      "q01": -1.165130854428636,
+      "q99": 1.2878979404275128
+    }
+  },
+  "radiomics_score_specification": {
+    "intercept": -0.03566149977106859,
+    "selected_C": 0.15570684047537317,
+    "features": {
+      "PET_intratumoral_wavelet-HLH_GLCM_Idmn": 0.0,
+      "CT_intratumoral_logarithm_GLCM_Idn": 0.2839304195614833,
+      "PET_intratumoral_wavelet-HLL_GLRLM_ShortRunEmphasis": 0.0,
+      "CT_intratumoral_gradient_GLCM_Imc2": 0.24781363483177088,
+      "PET_intratumoral_square_GLCM_Idm": 0.07174983664128634,
+      "CT_intratumoral_wavelet-HHH_GLRLM_RunLengthNonUniformityNormalized": 0.11294411871487416
+    },
+    "training_means_after_imputation": {
+      "PET_intratumoral_wavelet-HLH_GLCM_Idmn": 0.05254119780219781,
+      "CT_intratumoral_logarithm_GLCM_Idn": 0.05151358241758241,
+      "PET_intratumoral_wavelet-HLL_GLRLM_ShortRunEmphasis": 0.10495332417582418,
+      "CT_intratumoral_gradient_GLCM_Imc2": 0.09451667032967036,
+      "PET_intratumoral_square_GLCM_Idm": -0.008001532967032965,
+      "CT_intratumoral_wavelet-HHH_GLRLM_RunLengthNonUniformityNormalized": -0.08152567582417583
+    },
+    "training_sd": {
+      "PET_intratumoral_wavelet-HLH_GLCM_Idmn": 0.9412408137539291,
+      "CT_intratumoral_logarithm_GLCM_Idn": 0.9083335838069052,
+      "PET_intratumoral_wavelet-HLL_GLRLM_ShortRunEmphasis": 0.9947240298701766,
+      "CT_intratumoral_gradient_GLCM_Imc2": 0.9207096397954427,
+      "PET_intratumoral_square_GLCM_Idm": 0.8996259045877736,
+      "CT_intratumoral_wavelet-HHH_GLRLM_RunLengthNonUniformityNormalized": 0.8451801719665428
+    }
+  },
+  "provenance": {
+    "simulation_seed": 20260851,
+    "calculator_specification_date": "2026-07-30",
+    "development_n": 182
+  }
+}

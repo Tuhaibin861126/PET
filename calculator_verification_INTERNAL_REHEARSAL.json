@@ -1,0 +1,10 @@
+{
+  "status": "INTERNAL REHEARSAL ONLY - SIMULATED DATA",
+  "cases_checked": 340,
+  "max_absolute_probability_error_vs_locked_patient_predictions": 3.3306690738754696e-16,
+  "mean_absolute_probability_error_vs_locked_patient_predictions": 5.0614384007526235e-17,
+  "max_absolute_radiomics_score_error_vs_locked_patient_scores": 4.440892098500626e-16,
+  "classification_threshold": 0.5077954850247053,
+  "all_probability_errors_below_1e_12": true,
+  "all_radiomics_score_errors_below_1e_12": true
+}
