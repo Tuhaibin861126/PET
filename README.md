@@ -1,54 +1,37 @@
-# HCC PET/CT Response Calculator
+# HCC PET/CT 12-Week Response Calculator
 
-This is a Streamlit implementation of the locked fusion logistic-regression
-model used in the internal retrospective revision rehearsal.
+Public interface: <https://vpwa4fwfhmtbdcdhddfghy.streamlit.app/>
 
-## Status
+This Streamlit application estimates the probability of an objective response
+at 12 weeks after combined targeted therapy and immunotherapy. It implements
+the locked two-branch model supplied in `model.json`.
 
-The model specification and development cohort are simulated. The application
-is for workflow demonstration and software verification only. It is not a
-clinical decision-support device and must not be used for treatment selection,
-patient counseling, or journal claims based on observed clinical evidence.
+Six inputs are required:
 
-## Run locally
+1. AFP (ng/mL)
+2. BCLC stage
+3. ALBI grade
+4. Neutrophil-to-lymphocyte ratio
+5. Index-lesion TLG (g)
+6. PET/CT radiomics score
+
+The application reports the Clinical-PET branch probability, radiomics branch
+probability, stacked fusion probability, and locked classification. The
+radiomics score may be entered directly or calculated from the four nonzero
+features in the locked radiomics signature.
+
+## Local launch
 
 ```powershell
-python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local URL shown by Streamlit.
+## Streamlit Community Cloud
 
-## Deploy with GitHub and Streamlit Community Cloud
+Create or update a GitHub repository containing these files, then select
+`app.py` as the main file in Streamlit Community Cloud. Upload `app.py`,
+`model.json`, `requirements.txt`, and `.gitignore` together so the deployed
+interface and model parameters remain synchronized.
 
-1. Create a GitHub repository and place the contents of this folder at the
-   repository root.
-2. Confirm that `app.py`, `model.json`, `requirements.txt`, and
-   `.streamlit/config.toml` are committed.
-3. Sign in at `https://share.streamlit.io` with the GitHub account that has
-   administrative access to the repository.
-4. Choose **Create app**, select the repository and branch, and set the
-   entrypoint to `app.py`.
-5. Keep the application private or retain the visible simulated-data warning
-   until the model has been rebuilt and validated with observed multicenter
-   data.
-
-Streamlit Community Cloud uses the GitHub repository as the deployment source.
-Future commits trigger application updates.
-
-## Model inputs
-
-- AFP, transformed as `ln(AFP + 1)`
-- BCLC stage
-- ALBI grade
-- ECOG performance status
-- NLR, transformed as `ln(NLR)`
-- Extrahepatic spread
-- Index-lesion TLG, transformed as `ln(TLG)`
-- ALT, transformed as `ln(ALT)`
-- Locked radiomics score, entered directly or calculated from six standardized
-  PET/CT radiomics features
-
-The intercept, coefficients, threshold, development defaults, development
-ranges, missing-value medians, predictor-standardization parameters, and
-radiomics-score preprocessing parameters are stored in `model.json`.
+Research reference only. Do not use the output for clinical guidance or
+treatment decisions.
